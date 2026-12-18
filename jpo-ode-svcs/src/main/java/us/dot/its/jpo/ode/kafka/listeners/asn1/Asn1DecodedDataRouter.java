@@ -110,8 +110,8 @@ public class Asn1DecodedDataRouter {
       }
     } catch (XmlUtilsException | Asn1DecodedDataRouterException | JacksonException
         | JSONException e) {
-      log.error("Failed to convert decoded message with key {} to JSON; sending to DLQ",
-          consumerRecord.key(), e);
+      log.error("Failed to convert decoded message from {} to JSON; sending to DLQ",
+          consumerRecord.topic(), e);
       deadLetterPublisher.publish(consumerRecord, e);
     }
   }
